@@ -31,15 +31,30 @@ Human single-cell RNA-seq data from 11 SCLC patients, comprising 4,911 cells fro
 - Therapeutic target prioritization
 - Reproducible scientific workflows
 
+## Cloud Computing & Data Infrastructure
+
+AWS-based infrastructure supports biological data acquisition, storage, and reproducible computational workflows.
+
+- Provisioned Amazon EC2 Linux instances using AWS CLI.
+- Configured VPC networking, security groups, and SSH authentication.
+- Implemented remote dataset acquisition, resumable downloads, and file completeness verification.
+- Transferred biological datasets securely using SCP.
+- Configured Amazon S3 storage for raw and processed molecular datasets.
+- Managed cloud resource lifecycles and terminated computing instances when no longer required.
+
 ## Technical Stack
 
-Python · Scanpy · AnnData · pandas · NumPy · SciPy · scikit-learn · Streamlit
+**Programming & Bioinformatics:** Python · Scanpy · AnnData · pandas · NumPy · SciPy · scikit-learn
+
+**Cloud & Infrastructure:** AWS EC2 · Amazon S3 · AWS CLI · Linux · Bash · SSH · SCP
+
+**Scientific Software Development:** Git · GitHub · Streamlit · Python virtual environments
 
 ## Project Status
 
 Active development — v0.1
 
-Current focus: single-cell transcriptomic profiling and characterization of the SCLC tumor microenvironment.
+Current focus: cloud-based data acquisition and single-cell transcriptomic characterization of the SCLC tumor microenvironment.
 
 ## Research Integrity
 
