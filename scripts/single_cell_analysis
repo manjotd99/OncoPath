@@ -1,0 +1,27 @@
+### transpose the expression matrix
+import pandas as pd
+import scanpy as sc
+metadata = pd.read_csv("data/raw/SCLC_cell_metadata.csv",
+    index_col=0
+    )
+expression = pd.read_csv(
+    "data/raw/SCLC_cell_count_matrix.csv",
+    index_col=0
+)
+expression_transposed = expression.T
+print(expression.head())
+print(expression_transposed.head())
+
+### convert matrix into sparse matrix 
+from scipy.sparse import csr_matrix
+expression_sparse = csr_matrix(expression_transposed.to_numpy())
+print(expression_sparse[:5, :5])
+
+### create AnnData object
+import anndata as ad
+adata = ad.AnnData(
+    X=expression_sparse,
+    obs=metadata.copy(),
+    var=pd.DataFrame(index=expression_transposed.columns)
+)
+print(adata)
